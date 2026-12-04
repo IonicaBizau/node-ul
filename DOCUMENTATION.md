@@ -6,7 +6,6 @@ You can see below the API reference of this module.
 One-level merge. Faster than `deepMerge`.
 
 #### Params
-
 - **object** `dst`: The destination object.
 - **object** `src`: The source object (usually defaults).
 
@@ -25,7 +24,6 @@ Usage: `Ul.deepMerge(obj1, obj2, obj3, obj4, ..., objN)`
 Creates a deep clone of the provided item.
 
 #### Params
-
 - **object|Array** `item`: The item that should be cloned
 
 #### Return
