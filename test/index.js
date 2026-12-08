@@ -32,7 +32,7 @@ tester.describe("ul", t => {
     // Clones
     t.should("create object clones", () => {
         let clone = ul.clone(tmp);
-        t.expect(clone).toNotBe(tmp);
+        t.expect(clone).not.toBe(tmp);
         t.expect(clone).toEqual(tmp);
     });
 
@@ -118,5 +118,24 @@ tester.describe("ul", t => {
         })).toEqual({
             foo: { bar: 42 }
         });
+    });
+
+    // Prototype pollution
+    t.should("not pollute prototypes", () => {
+        let payload = () => JSON.parse('{"__proto__": {"polluted": true}, "a": { "__proto__": { "polluted": true } }, "ok": 1}');
+        let results = [
+            ul.deepMerge({}, payload())
+          , ul.merge({}, payload())
+          , ul.merge(payload(), {})
+          , ul.clone(payload())
+        ];
+        results.forEach(res => {
+            t.expect(res.ok).toBe(1);
+            t.expect(res.polluted).toBe(undefined);
+            t.expect(Object.getPrototypeOf(res)).toBe(Object.prototype);
+        });
+        t.expect(results[0].a.polluted).toBe(undefined);
+        t.expect(results[3].a.polluted).toBe(undefined);
+        t.expect({}.polluted).toBe(undefined);
     });
 });
