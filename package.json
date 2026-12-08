@@ -1,6 +1,6 @@
 {
   "name": "ul",
-  "version": "7.0.1",
+  "version": "7.0.2",
   "description": "A minimalist utility library.",
   "type": "module",
   "main": "lib/index.js",
